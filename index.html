@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brandon Quander | E-Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #30343b;
+            line-height: 1.7;
+        }
+
+        nav {
+            background-color: #102b46;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #91c9ed;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102b46, #316781);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            margin: 10px 0;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            font-weight: normal;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 20px auto;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: white;
+            color: #102b46;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #dce9f2;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 25px;
+        }
+
+        section h2 {
+            color: #102b46;
+            font-size: 30px;
+            border-bottom: 2px solid #dce5ed;
+            padding-bottom: 10px;
+        }
+
+        .intro {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(240px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid #316781;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #102b46;
+            margin-top: 0;
+        }
+
+        footer {
+            background-color: #102b46;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Brandon Quander</div>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="resume.html">Résumé</a>
+            <a href="work-samples.html">Work Samples</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+
+        <p>THE PENNSYLVANIA STATE UNIVERSITY</p>
+
+        <h1>Brandon Quander</h1>
+
+        <h2>Biology | Healthcare | Medical Technology</h2>
+
+        <p>
+            Exploring the connection between biological
+            science, patient care, and medical innovation.
+        </p>
+
+        <a class="button" href="about.html">
+            About Me
+        </a>
+
+        <a class="button" href="resume.html">
+            View My Résumé
+        </a>
+
+    </header>
+
+    <main>
+
+        <section>
+
+            <h2>Welcome to My Portfolio</h2>
+
+            <div class="intro">
+
+                <p>
+                    I am a senior Biology major at
+                    Pennsylvania State University with
+                    professional experience in medical
+                    technology and direct patient care.
+                </p>
+
+                <p>
+                    My experiences at Johnson & Johnson
+                    and Nursecare of Buckhead have helped
+                    me develop an interest in healthcare,
+                    medical research, and the development
+                    of technologies that improve patient
+                    outcomes.
+                </p>
+
+                <p>
+                    This portfolio highlights my education,
+                    professional experiences, and academic
+                    projects as I prepare to pursue a career
+                    in healthcare or medical technology.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Professional Experience</h2>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>Johnson & Johnson MedTech</h3>
+
+                    <strong>
+                        Digital R&D Engineering Co-op
+                    </strong>
+
+                    <p>
+                        Professional experience within
+                        the medical technology industry,
+                        with an emphasis on research,
+                        development, and engineering.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Nursecare of Buckhead</h3>
+
+                    <strong>Patient Care Assistant</strong>
+
+                    <p>
+                        Direct patient care experience
+                        that strengthened my communication,
+                        teamwork, and understanding of
+                        patient needs.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2>Featured Academic Projects</h2>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>BIOL 422 Canvas Redesign</h3>
+
+                    <p>
+                        A document redesign project focused
+                        on improving course organization,
+                        accessibility, and navigation.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>CRISPR-Cas9 Project</h3>
+
+                    <p>
+                        An academic biology project
+                        exploring gene editing and
+                        molecular biology.
+                    </p>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Technical Communication</h3>
+
+                    <p>
+                        A collection of ENGL 202C projects
+                        demonstrating technical writing,
+                        document design, and professional
+                        communication.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            Brandon Quander | Professional E-Portfolio
+        </p>
+
+        <p>
+            Pennsylvania State University | Biology
+        </p>
+
+        <small>&copy; 2026 Brandon Quander</small>
+
+    </footer>
+
+</body>
+</html>
