@@ -1,310 +1,608 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brandon Quander | E-Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brandon Quander | E-Portfolio</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            color: #30343b;
-            line-height: 1.7;
-        }
+    :root {
+      --navy: #102b46;
+      --blue: #1e4d6b;
+      --light-blue: #dceaf4;
+      --soft-bg: #f4f7fb;
+      --white: #ffffff;
+      --text: #2f3742;
+      --muted: #5f6b76;
+      --accent: #76b5d3;
+      --card-shadow: 0 10px 30px rgba(16, 43, 70, 0.10);
+    }
 
-        nav {
-            background-color: #102b46;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(118,181,211,0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(30,77,107,0.14), transparent 25%),
+        var(--soft-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-        nav .logo {
-            color: white;
-            font-size: 22px;
-            font-weight: bold;
-        }
+    nav {
+      background: rgba(16, 43, 70, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-            font-size: 15px;
-        }
+    nav .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
 
-        nav a:hover {
-            color: #91c9ed;
-        }
+    nav .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      transition: 0.25s ease;
+    }
 
-        .hero {
-            background: linear-gradient(120deg, #102b46, #316781);
-            color: white;
-            text-align: center;
-            padding: 100px 20px;
-        }
+    nav .nav-links a:hover {
+      color: #9fd5f0;
+    }
 
-        .hero h1 {
-            font-size: clamp(36px, 6vw, 56px);
-            margin: 10px 0;
-        }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(16,43,70,0.96), rgba(30,77,107,0.88)),
+        url("https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: white;
+      padding: 90px 7% 80px;
+    }
 
-        .hero h2 {
-            font-size: 22px;
-            font-weight: normal;
-        }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      top: -90px;
+      right: -60px;
+      filter: blur(2px);
+    }
 
-        .hero p {
-            max-width: 650px;
-            margin: 20px auto;
-        }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: rgba(118,181,211,0.18);
+      border-radius: 50%;
+      bottom: -80px;
+      left: -40px;
+    }
 
-        .button {
-            display: inline-block;
-            background-color: white;
-            color: #102b46;
-            padding: 12px 25px;
-            margin: 10px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+    }
 
-        .button:hover {
-            background-color: #dce9f2;
-        }
+    .hero-text .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
 
-        section {
-            max-width: 1100px;
-            margin: auto;
-            padding: 50px 25px;
-        }
+    .hero-text h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
 
-        section h2 {
-            color: #102b46;
-            font-size: 30px;
-            border-bottom: 2px solid #dce5ed;
-            padding-bottom: 10px;
-        }
+    .hero-text h2 {
+      font-size: 22px;
+      font-weight: normal;
+      color: #dbeaf3;
+      margin-bottom: 18px;
+    }
 
-        .intro {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-        }
+    .hero-text p {
+      max-width: 650px;
+      font-size: 17px;
+      color: #eef6fb;
+      margin-bottom: 26px;
+    }
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(
-                auto-fit, minmax(240px, 1fr)
-            );
-            gap: 25px;
-        }
+    .button-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-        .card {
-            background-color: white;
-            padding: 25px;
-            border-radius: 8px;
-            border-top: 4px solid #316781;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-        }
+    .button {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.25s ease;
+    }
 
-        .card h3 {
-            color: #102b46;
-            margin-top: 0;
-        }
+    .button.primary {
+      background: white;
+      color: var(--navy);
+    }
 
-        footer {
-            background-color: #102b46;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-    </style>
+    .button.primary:hover {
+      background: #e6f1f8;
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      border: 1.5px solid rgba(255,255,255,0.55);
+      color: white;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .button.secondary:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.14);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .mini-box {
+      background: rgba(255,255,255,0.10);
+      border-left: 4px solid #9fd5f0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 12px;
+      color: #f4fbff;
+    }
+
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 70px 25px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 35px;
+      max-width: 750px;
+    }
+
+    .intro-box {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(118,181,211,0.20), transparent 70%);
+    }
+
+    .intro-box p {
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .highlight-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .highlight {
+      background: linear-gradient(180deg, #ffffff, #f5f9fc);
+      border: 1px solid #e2edf4;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(16, 43, 70, 0.06);
+    }
+
+    .highlight span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .highlight strong {
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      border-top: 5px solid var(--blue);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      right: -35px;
+      bottom: -35px;
+      background: rgba(118,181,211,0.10);
+    }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--blue);
+    }
+
+    .card p {
+      color: var(--text);
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .panel h3 {
+      color: var(--navy);
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .panel ul {
+      padding-left: 20px;
+    }
+
+    .panel li {
+      margin-bottom: 12px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 32px 20px;
+      margin-top: 30px;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-section {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav .nav-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      nav .nav-links a {
+        margin: 8px 14px 0 0;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-    <nav>
-        <div class="logo">Brandon Quander</div>
+  <nav>
+    <div class="logo">Brandon Quander</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="resume.html">Résumé</a>
+      <a href="work-samples.html">Work Samples</a>
+    </div>
+  </nav>
 
-        <div>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Me</a>
-            <a href="resume.html">Résumé</a>
-            <a href="work-samples.html">Work Samples</a>
-        </div>
-    </nav>
-
-    <header class="hero">
-
-        <p>THE PENNSYLVANIA STATE UNIVERSITY</p>
-
+  <header class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">Penn State Biology Student</div>
         <h1>Brandon Quander</h1>
-
         <h2>Biology | Healthcare | Medical Technology</h2>
-
         <p>
-            Exploring the connection between biological
-            science, patient care, and medical innovation.
+          I am a senior Biology major at Pennsylvania State University with experience
+          in medical technology and patient care. My portfolio highlights my education,
+          work experience, and academic projects as I prepare for a career in healthcare
+          or medical innovation.
         </p>
+        <div class="button-group">
+          <a class="button primary" href="about.html">About Me</a>
+          <a class="button secondary" href="resume.html">View Résumé</a>
+        </div>
+      </div>
 
-        <a class="button" href="about.html">
-            About Me
-        </a>
+      <div class="hero-card">
+        <h3>Professional Focus</h3>
+        <div class="tag-list">
+          <div class="tag">Biology</div>
+          <div class="tag">Patient Care</div>
+          <div class="tag">Medical Technology</div>
+          <div class="tag">Research</div>
+          <div class="tag">Technical Communication</div>
+        </div>
 
-        <a class="button" href="resume.html">
-            View My Résumé
-        </a>
+        <div class="mini-box">
+          <strong>Current Goal:</strong><br>
+          Build a professional portfolio that showcases my academic background,
+          healthcare experience, and project work.
+        </div>
 
-    </header>
+        <div class="mini-box">
+          <strong>Featured Areas:</strong><br>
+          Johnson & Johnson MedTech, direct patient care experience,
+          and academic biology projects.
+        </div>
+      </div>
+    </div>
+  </header>
 
-    <main>
+  <main>
+    <section class="section">
+      <h2 class="section-title">Welcome to My Portfolio</h2>
+      <p class="section-subtitle">
+        This site introduces my academic background, career interests, and project work
+        in a way that is clear, professional, and easy to navigate.
+      </p>
 
-        <section>
-
-            <h2>Welcome to My Portfolio</h2>
-
-            <div class="intro">
-
-                <p>
-                    I am a senior Biology major at
-                    Pennsylvania State University with
-                    professional experience in medical
-                    technology and direct patient care.
-                </p>
-
-                <p>
-                    My experiences at Johnson & Johnson
-                    and Nursecare of Buckhead have helped
-                    me develop an interest in healthcare,
-                    medical research, and the development
-                    of technologies that improve patient
-                    outcomes.
-                </p>
-
-                <p>
-                    This portfolio highlights my education,
-                    professional experiences, and academic
-                    projects as I prepare to pursue a career
-                    in healthcare or medical technology.
-                </p>
-
-            </div>
-
-        </section>
-
-        <section>
-
-            <h2>Professional Experience</h2>
-
-            <div class="cards">
-
-                <article class="card">
-
-                    <h3>Johnson & Johnson MedTech</h3>
-
-                    <strong>
-                        Digital R&D Engineering Co-op
-                    </strong>
-
-                    <p>
-                        Professional experience within
-                        the medical technology industry,
-                        with an emphasis on research,
-                        development, and engineering.
-                    </p>
-
-                </article>
-
-                <article class="card">
-
-                    <h3>Nursecare of Buckhead</h3>
-
-                    <strong>Patient Care Assistant</strong>
-
-                    <p>
-                        Direct patient care experience
-                        that strengthened my communication,
-                        teamwork, and understanding of
-                        patient needs.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-        <section>
-
-            <h2>Featured Academic Projects</h2>
-
-            <div class="cards">
-
-                <article class="card">
-
-                    <h3>BIOL 422 Canvas Redesign</h3>
-
-                    <p>
-                        A document redesign project focused
-                        on improving course organization,
-                        accessibility, and navigation.
-                    </p>
-
-                </article>
-
-                <article class="card">
-
-                    <h3>CRISPR-Cas9 Project</h3>
-
-                    <p>
-                        An academic biology project
-                        exploring gene editing and
-                        molecular biology.
-                    </p>
-
-                </article>
-
-                <article class="card">
-
-                    <h3>Technical Communication</h3>
-
-                    <p>
-                        A collection of ENGL 202C projects
-                        demonstrating technical writing,
-                        document design, and professional
-                        communication.
-                    </p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <footer>
-
+      <div class="intro-box">
         <p>
-            Brandon Quander | Professional E-Portfolio
+          I am interested in the overlap between biological science, healthcare, and
+          medical technology. Through both academic and professional experiences, I have
+          developed strong interests in research, patient support, and innovation.
         </p>
 
         <p>
-            Pennsylvania State University | Biology
+          My experience at Johnson & Johnson MedTech exposed me to the medical technology
+          field, while my role at Nursecare of Buckhead strengthened my understanding of
+          direct patient care and professional communication.
         </p>
 
-        <small>&copy; 2026 Brandon Quander</small>
+        <p>
+          This portfolio was designed to give potential employers and instructors a better
+          understanding of my skills, experiences, and the kind of work I hope to pursue
+          after graduation.
+        </p>
 
-    </footer>
+        <div class="highlight-row">
+          <div class="highlight">
+            <span>Major</span>
+            <strong>Biology</strong>
+          </div>
+          <div class="highlight">
+            <span>University</span>
+            <strong>Penn State</strong>
+          </div>
+          <div class="highlight">
+            <span>Interest Area</span>
+            <strong>Healthcare</strong>
+          </div>
+          <div class="highlight">
+            <span>Career Path</span>
+            <strong>Med Tech</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">
+        These experiences helped shape my interest in healthcare, teamwork,
+        and medical innovation.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">🧪</div>
+          <h3>Johnson & Johnson MedTech</h3>
+          <strong>Digital R&D Engineering Co-op</strong>
+          <p>
+            Experience in the medical technology industry with exposure to engineering,
+            research, development, and innovation in a professional healthcare setting.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🏥</div>
+          <h3>Nursecare of Buckhead</h3>
+          <strong>Patient Care Assistant</strong>
+          <p>
+            Direct patient care experience that strengthened my communication, empathy,
+            teamwork, and understanding of patient-centered support.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Featured Academic Projects</h2>
+      <p class="section-subtitle">
+        These projects reflect my skills in biology, research, organization,
+        and technical communication.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">📘</div>
+          <h3>BIOL 422 Canvas Redesign</h3>
+          <p>
+            A redesign project focused on improving course organization, accessibility,
+            and navigation for students.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🧬</div>
+          <h3>CRISPR-Cas9 Project</h3>
+          <p>
+            An academic biology project exploring gene editing concepts, molecular biology,
+            and scientific analysis.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">✍️</div>
+          <h3>Technical Communication</h3>
+          <p>
+            ENGL 202C work that demonstrates technical writing, audience awareness,
+            and effective professional communication.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="split-section">
+        <div class="panel">
+          <h3>What You'll Find Here</h3>
+          <ul>
+            <li>A concise professional introduction</li>
+            <li>My academic and career background</li>
+            <li>Résumé details and qualifications</li>
+            <li>Examples of coursework and project work</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Career Interests</h3>
+          <ul>
+            <li>Healthcare and patient-centered work</li>
+            <li>Medical technology and innovation</li>
+            <li>Biological sciences and research</li>
+            <li>Professional communication in science-based fields</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Brandon Quander | Professional E-Portfolio</strong></p>
+    <p>Pennsylvania State University | Biology</p>
+    <p>&copy; 2026 Brandon Quander</p>
+  </footer>
 
 </body>
 </html>
