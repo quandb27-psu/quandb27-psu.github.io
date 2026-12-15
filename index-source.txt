@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Home | Brandon Quander</title><style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #102b46;
+      --blue: #1e4d6b;
+      --light-blue: #dceaf4;
+      --soft-bg: #f4f7fb;
+      --white: #ffffff;
+      --text: #2f3742;
+      --muted: #5f6b76;
+      --accent: #76b5d3;
+      --card-shadow: 0 10px 30px rgba(16, 43, 70, 0.10);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(118,181,211,0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(30,77,107,0.14), transparent 25%),
+        var(--soft-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    nav {
+      background: rgba(16, 43, 70, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+
+    nav .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      transition: 0.25s ease;
+    }
+
+    nav .nav-links a:hover {
+      color: #9fd5f0;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(16,43,70,0.96), rgba(30,77,107,0.88));
+      color: white;
+      padding: 90px 7% 80px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      top: -90px;
+      right: -60px;
+      filter: blur(2px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: rgba(118,181,211,0.18);
+      border-radius: 50%;
+      bottom: -80px;
+      left: -40px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero-text .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h2 {
+      font-size: 22px;
+      font-weight: normal;
+      color: #dbeaf3;
+      margin-bottom: 18px;
+    }
+
+    .hero-text p {
+      max-width: 650px;
+      font-size: 17px;
+      color: #eef6fb;
+      margin-bottom: 26px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.25s ease;
+    }
+
+    .button.primary {
+      background: white;
+      color: var(--navy);
+    }
+
+    .button.primary:hover {
+      background: #e6f1f8;
+      transform: translateY(-2px);
+    }
+
+    .button.secondary {
+      border: 1.5px solid rgba(255,255,255,0.55);
+      color: white;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .button.secondary:hover {
+      background: rgba(255,255,255,0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.14);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .mini-box {
+      background: rgba(255,255,255,0.10);
+      border-left: 4px solid #9fd5f0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 12px;
+      color: #f4fbff;
+    }
+
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 70px 25px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 35px;
+      max-width: 750px;
+    }
+
+    .intro-box {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 35px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(118,181,211,0.20), transparent 70%);
+    }
+
+    .intro-box p {
+      margin-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .highlight-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .highlight {
+      background: linear-gradient(180deg, #ffffff, #f5f9fc);
+      border: 1px solid #e2edf4;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(16, 43, 70, 0.06);
+    }
+
+    .highlight span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .highlight strong {
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+      border-top: 5px solid var(--blue);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      right: -35px;
+      bottom: -35px;
+      background: rgba(118,181,211,0.10);
+    }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--blue);
+    }
+
+    .card p {
+      color: var(--text);
+    }
+
+    .split-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .panel h3 {
+      color: var(--navy);
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    .panel ul {
+      padding-left: 20px;
+    }
+
+    .panel li {
+      margin-bottom: 12px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 32px 20px;
+      margin-top: 30px;
+    }
+
+    footer p {
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-section {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav .nav-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      nav .nav-links a {
+        margin: 8px 14px 0 0;
+      }
+    }
+  
+.reading{max-width:900px;margin:auto;padding:48px 24px}.reading h2{color:var(--navy);margin:28px 0 12px}.reading h3{color:var(--blue);margin:20px 0 8px}.reading p{margin:12px 0;overflow-wrap:anywhere}.reading ul,.reading ol{padding-left:28px;margin:12px 0}.reading li{margin:6px 0}.reading figure{margin:24px 0}.reading img{max-width:100%;height:auto;border:1px solid #dceaf4;border-radius:8px;display:block;margin:auto}.reading figcaption{font-size:14px;color:var(--muted);margin-top:8px}.reading a,.card a{color:var(--blue);font-weight:bold;text-underline-offset:3px}.reflection{background:#edf5fa;border-left:4px solid var(--blue);padding:22px;margin:24px 0;border-radius:8px}.pagehead{background:var(--navy);color:white;padding:45px 7%}.pagehead h1{font-size:clamp(26px,4vw,42px)}.pagehead p{color:#dceaf4}.card a{display:inline-block;margin-top:15px;position:relative;z-index:2}a:focus-visible{outline:3px solid #76b5d3;outline-offset:4px}.reading table{width:100%;border-collapse:collapse}.reading td,.reading th{padding:9px;border:1px solid #cbd8e3;text-align:left}.reading pre{white-space:pre-wrap;overflow-wrap:anywhere}.reading .panel{margin-bottom:24px}
+.document-card{background:white;border:1px solid #dbe5ee;border-radius:16px;padding:20px;box-shadow:0 8px 24px #102b4610;margin:0 0 32px}.document-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:16px}.document-toolbar h2{margin:0 0 6px}.document-toolbar p{margin:0;color:#5f6b76}.pdf-open{display:inline-block;background:#102b46;color:white!important;padding:10px 16px;border-radius:8px;text-decoration:none;white-space:nowrap}.pdf-frame{width:100%;height: min(1050px, 88vh);min-height:580px;border:1px solid #dbe5ee;background:#eef2f6;display:block}.pdf-fallback{font-size:14px;color:#5f6b76;margin:12px 0 0}.document-transcript{background:white;border:1px solid #dbe5ee;border-radius:12px;padding:18px 24px;margin:24px 0}.document-transcript summary{cursor:pointer;color:#102b46;font-weight:bold}.transcript-body{padding-top:16px}.transcript-page{border-top:1px solid #dbe5ee;padding-top:18px;margin-top:18px}.transcript-page p{margin:0 0 14px}@media(max-width:600px){.document-card{padding:10px}.pdf-frame{min-height:420px;height:70vh}}
+
+/* Final layout refinements */
+.wide-projects{max-width:1440px;width:100%;margin:0 auto;padding:48px 32px}.project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}.project-grid .card{display:flex;flex-direction:column;min-width:0;padding:23px 20px}.project-grid .card h3{font-size:clamp(17px,1.55vw,22px);line-height:1.35}.project-grid .card strong{font-size:14px}.project-grid .card p{font-size:15px;margin-bottom:16px}.project-grid .card a{margin-top:auto;align-self:flex-start}.project-symbol{font-size:26px;color:var(--blue);width:44px;height:44px;display:grid;place-items:center;background:#e8f3f8;border-radius:12px;margin-bottom:15px}.reflection{margin:0 0 30px;padding:25px 30px;background:white;border-left:5px solid #4e92b7;box-shadow:0 7px 22px #102b4610}.reflection h2{margin:0 0 10px}.about-layout{max-width:1190px;margin:auto;padding:48px 28px;display:grid;grid-template-columns:minmax(245px, .8fr) minmax(0,1.8fr);gap:30px;align-items:start}.about-sidebar{display:grid;gap:20px}.profile-art{position:relative;overflow:hidden;background:linear-gradient(140deg,#153751,#287a9b);border-radius:20px;color:white;padding:30px 25px;box-shadow:var(--card-shadow)}.profile-monogram{width:90px;height:90px;border-radius:50%;background:#fff;color:#1e4d6b;display:grid;place-items:center;font-size:34px;font-weight:bold;margin-bottom:24px;border:5px solid #b4dbe9}.profile-art span{font-size:11px;letter-spacing:1.8px;color:#d1eaf6}.profile-art h2{font-size:25px;margin:10px 0 3px}.profile-art svg{display:block;width:100%;height:auto;margin-top:25px;color:#a7d8e7;opacity:.8}.about-facts{background:#fff;border-radius:18px;padding:24px;box-shadow:var(--card-shadow)}.about-facts>div+div{border-top:1px solid #e0e9ef;margin-top:18px;padding-top:18px}.about-facts span,.about-kicker{display:block;color:#46758e;font-size:11px;letter-spacing:1.5px;font-weight:bold;text-transform:uppercase;margin-bottom:6px}.about-facts strong,.about-facts small{display:block}.about-facts a{color:var(--blue);overflow-wrap:anywhere}.about-content{display:grid;gap:20px}.about-panel{background:#fff;border-radius:18px;padding:28px 30px;box-shadow:var(--card-shadow);border:1px solid #e1eaf0}.about-panel h2{color:var(--navy);font-size:25px;line-height:1.3;margin-bottom:12px}.about-panel p{margin:8px 0;line-height:1.7}.experience-line{padding:3px 0 4px 15px;border-left:3px solid #b8d8e9;margin:15px 0}.experience-line strong{color:var(--blue)}.raps-panel{background:linear-gradient(120deg,#fff,#e8f4fa);border-top:4px solid #357fa4}.skill-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.skill-chips span{border:1px solid #bad5e2;border-radius:20px;background:white;color:#214f67;padding:5px 10px;font-size:13px}.about-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.about-actions a{background:var(--navy);color:white;text-decoration:none;padding:10px 16px;border-radius:8px;font-weight:bold}.about-actions a+a{background:#e4f0f7;color:var(--navy)}@media(max-width:980px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:740px){.about-layout{grid-template-columns:1fr;padding:25px 16px}.wide-projects{padding:32px 18px}}@media(max-width:520px){.project-grid{grid-template-columns:1fr}.about-panel{padding:22px}.reflection{padding:20px}}
+
+/* Explicit desktop layout; inline to avoid stale cached styles. */
+.cards.project-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch;}
+.wide-projects {max-width:1440px;width:100%;margin-inline:auto;}
+.cards.project-grid .card {min-width:0;overflow-wrap:anywhere;}
+.profile-art svg {max-height:120px;}
+@media(max-width:767px){.cards.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.cards.project-grid{grid-template-columns:1fr;}}
+</style><style>@media(max-width:620px){.cards.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}@media(max-width:400px){.cards.project-grid{grid-template-columns:1fr!important;}}</style>
+<style>
+/* Original decorative molecular illustration created for this portfolio. */
+.hero { background: linear-gradient(90deg, rgba(16,43,70,.98) 0%, rgba(16,43,70,.92) 34%, rgba(18,58,82,.48) 100%), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201500%20500%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22orb%22%3E%3Cstop%20stop-color%3D%22%238cdbea%22%20stop-opacity%3D%22.30%22%2F%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%231c779a%22%20stop-opacity%3D%22.34%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2383dce9%22%20stop-opacity%3D%22.75%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22light%22%3E%3Cstop%20stop-color%3D%22%2329b8d3%22%20stop-opacity%3D%22.55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2329b8d3%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%221190%22%20cy%3D%2270%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url%28%23light%29%22%2F%3E%3Cg%20stroke%3D%22%236cc8db%22%20stroke-width%3D%222%22%20stroke-opacity%3D%22.25%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M699%20-64L845%20-50%22%2F%3E%3Cpath%20d%3D%22M699%20-64L712%2054%22%2F%3E%3Cpath%20d%3D%22M845%20-50L963%20-57%22%2F%3E%3Cpath%20d%3D%22M845%20-50L874%2078%22%2F%3E%3Cpath%20d%3D%22M963%20-57L1073%20-22%22%2F%3E%3Cpath%20d%3D%22M963%20-57L938%2075%22%2F%3E%3Cpath%20d%3D%22M1073%20-22L1085%2085%22%2F%3E%3Cpath%20d%3D%22M1254%20-60L1364%20-63%22%2F%3E%3Cpath%20d%3D%22M1254%20-60L1254%2066%22%2F%3E%3Cpath%20d%3D%22M1254%20-60L1338%2068%22%2F%3E%3Cpath%20d%3D%22M1364%20-63L1438%20-60%22%2F%3E%3Cpath%20d%3D%22M1364%20-63L1338%2068%22%2F%3E%3Cpath%20d%3D%22M1438%20-60L1470%2091%22%2F%3E%3Cpath%20d%3D%22M712%2054L685%20193%22%2F%3E%3Cpath%20d%3D%22M874%2078L938%2075%22%2F%3E%3Cpath%20d%3D%22M874%2078L830%20189%22%2F%3E%3Cpath%20d%3D%22M874%2078L989%20166%22%2F%3E%3Cpath%20d%3D%22M938%2075L1085%2085%22%2F%3E%3Cpath%20d%3D%22M938%2075L989%20166%22%2F%3E%3Cpath%20d%3D%22M1085%2085L989%20166%22%2F%3E%3Cpath%20d%3D%22M1085%2085L1095%20154%22%2F%3E%3Cpath%20d%3D%22M1254%2066L1338%2068%22%2F%3E%3Cpath%20d%3D%22M1254%2066L1212%20193%22%2F%3E%3Cpath%20d%3D%22M1254%2066L1353%20151%22%2F%3E%3Cpath%20d%3D%22M1338%2068L1470%2091%22%2F%3E%3Cpath%20d%3D%22M1338%2068L1353%20151%22%2F%3E%3Cpath%20d%3D%22M1338%2068L1446%20169%22%2F%3E%3Cpath%20d%3D%22M1470%2091L1353%20151%22%2F%3E%3Cpath%20d%3D%22M1470%2091L1446%20169%22%2F%3E%3Cpath%20d%3D%22M685%20193L830%20189%22%2F%3E%3Cpath%20d%3D%22M685%20193L697%20272%22%2F%3E%3Cpath%20d%3D%22M830%20189L854%20288%22%2F%3E%3Cpath%20d%3D%22M989%20166L1095%20154%22%2F%3E%3Cpath%20d%3D%22M989%20166L968%20301%22%2F%3E%3Cpath%20d%3D%22M989%20166L1065%20296%22%2F%3E%3Cpath%20d%3D%22M1095%20154L1212%20193%22%2F%3E%3Cpath%20d%3D%22M1095%20154L1065%20296%22%2F%3E%3Cpath%20d%3D%22M1212%20193L1353%20151%22%2F%3E%3Cpath%20d%3D%22M1212%20193L1243%20284%22%2F%3E%3Cpath%20d%3D%22M1353%20151L1446%20169%22%2F%3E%3Cpath%20d%3D%22M1446%20169L1483%20255%22%2F%3E%3Cpath%20d%3D%22M697%20272L755%20373%22%2F%3E%3Cpath%20d%3D%22M854%20288L968%20301%22%2F%3E%3Cpath%20d%3D%22M854%20288L755%20373%22%2F%3E%3Cpath%20d%3D%22M854%20288L856%20391%22%2F%3E%3Cpath%20d%3D%22M854%20288L959%20400%22%2F%3E%3Cpath%20d%3D%22M968%20301L1065%20296%22%2F%3E%3Cpath%20d%3D%22M968%20301L856%20391%22%2F%3E%3Cpath%20d%3D%22M968%20301L959%20400%22%2F%3E%3Cpath%20d%3D%22M968%20301L1068%20357%22%2F%3E%3Cpath%20d%3D%22M1065%20296L959%20400%22%2F%3E%3Cpath%20d%3D%22M1065%20296L1068%20357%22%2F%3E%3Cpath%20d%3D%22M1243%20284L1325%20309%22%2F%3E%3Cpath%20d%3D%22M1243%20284L1214%20404%22%2F%3E%3Cpath%20d%3D%22M1243%20284L1347%20360%22%2F%3E%3Cpath%20d%3D%22M1325%20309L1214%20404%22%2F%3E%3Cpath%20d%3D%22M1325%20309L1347%20360%22%2F%3E%3Cpath%20d%3D%22M755%20373L856%20391%22%2F%3E%3Cpath%20d%3D%22M755%20373L697%20484%22%2F%3E%3Cpath%20d%3D%22M755%20373L845%20489%22%2F%3E%3Cpath%20d%3D%22M856%20391L959%20400%22%2F%3E%3Cpath%20d%3D%22M856%20391L845%20489%22%2F%3E%3Cpath%20d%3D%22M856%20391L981%20470%22%2F%3E%3Cpath%20d%3D%22M959%20400L1068%20357%22%2F%3E%3Cpath%20d%3D%22M959%20400L845%20489%22%2F%3E%3Cpath%20d%3D%22M959%20400L981%20470%22%2F%3E%3Cpath%20d%3D%22M1068%20357L1214%20404%22%2F%3E%3Cpath%20d%3D%22M1068%20357L981%20470%22%2F%3E%3Cpath%20d%3D%22M1068%20357L1107%20482%22%2F%3E%3Cpath%20d%3D%22M1214%20404L1347%20360%22%2F%3E%3Cpath%20d%3D%22M1214%20404L1107%20482%22%2F%3E%3Cpath%20d%3D%22M1214%20404L1211%20502%22%2F%3E%3Cpath%20d%3D%22M1347%20360L1464%20410%22%2F%3E%3Cpath%20d%3D%22M1347%20360L1344%20504%22%2F%3E%3Cpath%20d%3D%22M1464%20410L1344%20504%22%2F%3E%3Cpath%20d%3D%22M1464%20410L1444%20498%22%2F%3E%3Cpath%20d%3D%22M697%20484L845%20489%22%2F%3E%3Cpath%20d%3D%22M845%20489L981%20470%22%2F%3E%3Cpath%20d%3D%22M981%20470L1107%20482%22%2F%3E%3Cpath%20d%3D%22M1107%20482L1211%20502%22%2F%3E%3Cpath%20d%3D%22M1211%20502L1344%20504%22%2F%3E%3Cpath%20d%3D%22M1344%20504L1444%20498%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22699%22%20cy%3D%22-64%22%20r%3D%2218%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22845%22%20cy%3D%22-50%22%20r%3D%2230%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22963%22%20cy%3D%22-57%22%20r%3D%2220%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221073%22%20cy%3D%22-22%22%20r%3D%2218%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221254%22%20cy%3D%22-60%22%20r%3D%2227%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221364%22%20cy%3D%22-63%22%20r%3D%2225%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221438%22%20cy%3D%22-60%22%20r%3D%2221%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22712%22%20cy%3D%2254%22%20r%3D%2230%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22874%22%20cy%3D%2278%22%20r%3D%2220%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22938%22%20cy%3D%2275%22%20r%3D%2223%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221085%22%20cy%3D%2285%22%20r%3D%2214%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221254%22%20cy%3D%2266%22%20r%3D%2220%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221338%22%20cy%3D%2268%22%20r%3D%2214%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221470%22%20cy%3D%2291%22%20r%3D%2223%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22685%22%20cy%3D%22193%22%20r%3D%2225%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22189%22%20r%3D%2221%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22989%22%20cy%3D%22166%22%20r%3D%2215%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221095%22%20cy%3D%22154%22%20r%3D%2219%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221212%22%20cy%3D%22193%22%20r%3D%2223%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221353%22%20cy%3D%22151%22%20r%3D%2219%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221446%22%20cy%3D%22169%22%20r%3D%2228%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22697%22%20cy%3D%22272%22%20r%3D%2225%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22854%22%20cy%3D%22288%22%20r%3D%2227%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22968%22%20cy%3D%22301%22%20r%3D%2217%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221065%22%20cy%3D%22296%22%20r%3D%2221%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221243%22%20cy%3D%22284%22%20r%3D%2217%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221325%22%20cy%3D%22309%22%20r%3D%2220%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221483%22%20cy%3D%22255%22%20r%3D%2230%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22755%22%20cy%3D%22373%22%20r%3D%2230%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22856%22%20cy%3D%22391%22%20r%3D%2221%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22959%22%20cy%3D%22400%22%20r%3D%2226%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221068%22%20cy%3D%22357%22%20r%3D%2225%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221214%22%20cy%3D%22404%22%20r%3D%2224%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221347%22%20cy%3D%22360%22%20r%3D%2220%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221464%22%20cy%3D%22410%22%20r%3D%2217%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22697%22%20cy%3D%22484%22%20r%3D%2229%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22845%22%20cy%3D%22489%22%20r%3D%2228%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22981%22%20cy%3D%22470%22%20r%3D%2215%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221107%22%20cy%3D%22482%22%20r%3D%2214%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221211%22%20cy%3D%22502%22%20r%3D%2216%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221344%22%20cy%3D%22504%22%20r%3D%2217%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%221444%22%20cy%3D%22498%22%20r%3D%2218%22%20fill%3D%22url%28%23orb%29%22%20stroke%3D%22%238de5ef%22%20stroke-opacity%3D%22.45%22%2F%3E%3C%2Fsvg%3E") right center / cover no-repeat, #102b46 !important; }
+</style>
+</head><body> <nav>
+<div class="logo">Brandon Quander</div>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="about.html">About Me</a>
+<a href="resume.html">Résumé</a>
+<a href="work-samples.html">Work Samples</a>
+</div>
+</nav> <header class="hero">
+<div class="hero-grid">
+<div class="hero-text">
+<div class="eyebrow">Penn State Biology Student</div>
+<h1>Brandon Quander</h1>
+<h2>Biology | Healthcare | Medical Technology</h2>
+<p>Welcome to my professional portfolio. Explore my work in scientific research, technical communication, and information design, along with my qualifications in healthcare and medical technology.</p>
+<div class="button-group">
+<a class="button primary" href="about.html">About Me</a>
+<a class="button secondary" href="resume.html">View Résumé</a>
+</div>
+</div>
+<div class="hero-card">
+<h3>Professional Focus</h3>
+<div class="tag-list">
+<div class="tag">Biology</div>
+<div class="tag">Patient Care</div>
+<div class="tag">Medical Technology</div>
+<div class="tag">Research</div>
+<div class="tag">Technical Communication</div>
+</div>
+
+
+</div>
+</div>
+</header>
+<main>
+
+
+<section class="section wide-projects" style="max-width:1500px;width:100%;padding:40px 24px;margin:0 auto;">
+<h2 class="section-title">Featured Academic Projects</h2>
+<p class="section-subtitle">
+        These projects reflect my skills in biology, research, organization,
+        and technical communication.
+      </p>
+<div class="cards project-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch;"><article class="card" style="min-width:0;display:flex;flex-direction:column;padding:18px;overflow-wrap:anywhere;transform:none;"><div aria-hidden="true" class="project-symbol">▤</div><h3 style="font-size:clamp(16px,1.5vw,22px);line-height:1.3;">BIOL 422 Canvas Redesign</h3><strong>ENGL 202C · Information design</strong><p>A course redesign that reorganizes academic resources around student needs.</p></article><article class="card" style="min-width:0;display:flex;flex-direction:column;padding:18px;overflow-wrap:anywhere;transform:none;"><div aria-hidden="true" class="project-symbol">↗</div><h3 style="font-size:clamp(16px,1.5vw,22px);line-height:1.3;">How to Rig and Row an Eight Person Boat</h3><strong>ENGL 202C · Instruction set</strong><p>A beginner-focused procedural guide with safety checks and visual explanations.</p></article><article class="card" style="min-width:0;display:flex;flex-direction:column;padding:18px;overflow-wrap:anywhere;transform:none;"><div aria-hidden="true" class="project-symbol">⌬</div><h3 style="font-size:clamp(16px,1.5vw,22px);line-height:1.3;">CRISPR-Cas9 and PCSK9</h3><strong>BIOL 422 · Computational research</strong><p>A theoretical gene-editing study exploring cholesterol regulation.</p></article><article class="card" style="min-width:0;display:flex;flex-direction:column;padding:18px;overflow-wrap:anywhere;transform:none;"><div aria-hidden="true" class="project-symbol">◎</div><h3 style="font-size:clamp(16px,1.5vw,22px);line-height:1.3;">Outbreaks in a Human-Dominated World</h3><strong>Anthropology project · Public health communication</strong><p>A museum-style exhibit about human behavior and infectious disease.</p></article></div>
+</section>
+
+</main>
+<footer><p><strong>Brandon Quander | Professional E-Portfolio</strong></p><p>Pennsylvania State University | Biology</p><p><a href="mailto:bkq330@hotmail.com" style="color:white">bkq330@hotmail.com</a></p><p>© 2026 Brandon Quander</p></footer></body></html>
