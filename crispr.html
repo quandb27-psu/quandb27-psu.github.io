@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CRISPR-Cas9 and PCSK9 | Brandon Quander</title><link rel="stylesheet" href="style.css"></head><body>  <nav>
+    <div class="logo">Brandon Quander</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="resume.html">Résumé</a>
+      <a href="work-samples.html">Work Samples</a>
+    </div>
+  </nav><header class="pagehead"><h1>CRISPR-Cas9 and PCSK9</h1><p>BIOL 422 · Computational research</p></header><main class="reading"><section class="reflection"><h2>Reflection</h2><p>This project allowed me to apply molecular biology concepts to a question with direct relevance to human health: how PCSK9 influences cholesterol regulation. I used computational tools to investigate a theoretical gene-editing approach and documented the reasoning behind the proposed workflow. The project taught me the importance of communicating not only what a scientific method is intended to accomplish, but also how its results could be evaluated and what its limitations are. The figures and captions helped me explain the relationship between the genomic information and the simulated analysis. Because the work was computational, I distinguished modeled outcomes from experimentally confirmed findings. For potential employers, this sample demonstrates my scientific literacy, familiarity with bioinformatics tools, and ability to document a research process. These skills connect to medical technology and regulatory work, where accurate reporting and clear distinctions between evidence and expectations are important.</p></section><h2>Research report</h2><h3>CRISPR-Cas9 Knockout of PCSK9 in Human Liver Cells to Study Cholesterol Regulation Project Workflow Overview</h3>
+<div><p>●​ Identification of the human PCSK9 gene and transcript variants using NCBI</p><p>●​ Selection of a conserved early coding exon for CRISPR-Cas9 targeting</p><p>●​ Design of an sgRNA adjacent to a valid SpCas9 PAM sequence</p><p>●​ PCR primer design using NCBI Primer-BLAST</p><p>●​ Visualization and simulation of CRISPR editing using SnapGene</p><p>●​ Proposed validation of genome editing through sequencing and expression analysis</p></div>
+<h3>Rationale:</h3>
+<p>PCSK9 (proprotein convertase subtilisin/kexin type 9) is a protein responsible for the</p>
+<p>regulation of LDL (low-density lipoprotein) receptors in hepatocytes and thus for metabolism of</p>
+<p>cholesterol. It interacts with LDL receptors in the cell membrane and induces their degradation,</p>
+<p>which means that the capability of the cells to take LDL cholesterol out of circulation is reduced.</p>
+<p>Higher levels of PCSK9 have been linked with higher cholesterol levels and a greater chance of</p>
+<p>developing cardiovascular diseases. That makes this protein very significant, since PCSK9</p>
+<p>knockout would make a good model in cholesterol research and in the development of therapies</p>
+<p>lowering blood cholesterol levels (Ding et al., 2014).</p>
+<p>The purpose of the project is the creation of a CRISPR-Cas9 knockout mutation in</p>
+<p>PCSK9 gene in liver cells. CRISPR-Cas9 is an efficient method of genome editing. The process</p>
+<p>involves delivering a synthetic small sgRNA into the cell, which leads Cas9 protein to cleave the</p>
+<p>chosen region of DNA sequence. DNA repair via NHEJ usually results in indel mutations. It was</p>
+<p>successfully used before in editing of PCSK9 gene in human hepatocytes (Wang et al., 2016).</p>
+<p>To maximize the likelihood of a successful knockout, an early coding exon shared among</p>
+<p>major PCSK9 transcript variants was selected as the CRISPR target region. Targeting a</p>
+<p>conserved exon near the start of the coding sequence increases the probability that indel</p>
+<p>formation will disrupt protein expression across multiple transcript isoforms. Similar</p>
+<p>CRISPR-Cas9 approaches targeting PCSK9 have previously demonstrated successful genome</p>
+<p>editing and long-term disruption of PCSK9 expression in vivo (Ding et al., 2014). PCR primer</p>
+<p>design and SnapGene analysis were then used to simulate downstream validation of genome</p>
+<p>editing.</p>
+<h3>Methods:</h3>
+<p>The PCSK9 gene sequence was obtained from the National Center for Biotechnology</p>
+<p>Information (NCBI) Gene database. The genomic regions, transcript variants, and coding exons</p>
+<p>of the gene were analyzed to identify a target region suitable for CRISPR-Cas9 editing. An early</p>
+<p>coding exon shared across major PCSK9 transcript variants was selected in order to maximize</p>
+<p>the probability of disrupting protein expression after genome editing. The selected target region</p>
+<p>contained a valid SpCas9 PAM sequence (NGG), which is required for Cas9 recognition and</p>
+<p>cleavage.</p>
+<p>A 20 bp single guide RNA (sgRNA) sequence targeting the selected exon was designed</p>
+<p>manually using the genomic sequence. The sgRNA target and PAM sequence were annotated</p>
+<p>and visualized in SnapGene. Forward and reverse cloning oligonucleotides compatible with the</p>
+<p>pX330 CRISPR-Cas9 plasmid system were then generated for theoretical cloning of the guide</p>
+<p>sequence into the vector.</p>
+<p>To validate the CRISPR target region experimentally, PCR primers flanking the sgRNA</p>
+<p>target site were designed using NCBI Primer-BLAST. Primer design parameters were adjusted</p>
+<p>to produce an amplicon between 150 and 400 bp to allow visualization of possible indel</p>
+<p>mutations after genome editing. Candidate primer pairs were evaluated based on melting</p>
+<p>temperature, GC content, specificity, and predicted product size. A primer pair producing a 200</p>
+<p>bp amplicon surrounding the CRISPR target site was selected for downstream analysis.</p>
+<p>The target sequence, sgRNA region, PAM sequence, and PCR primers were imported</p>
+<p>into SnapGene for sequence visualization and simulation. Primer binding locations and</p>
+<p>amplified PCR products were confirmed using the software. A simulated non-homologous end</p>
+<p>joining (NHEJ) deletion was then introduced at the predicted Cas9 cleavage site to model</p>
+<p>possible indel formation after CRISPR editing. The edited sequence and altered PCR product</p>
+<p>were visualized and analyzed within SnapGene to demonstrate how CRISPR-mediated</p>
+<p>mutations could disrupt the PCSK9 coding sequence. All sequence analysis, primer design, and</p>
+<p>genome editing simulations were performed computationally using publicly available genomic</p>
+<p>databases and SnapGene software.</p>
+<h3>Procedure: 1. Identification of the PCSK9 Gene</h3>
+<p>The human PCSK9 gene was identified using the NCBI Gene database. The gene entry was reviewed to examine the official gene annotation, transcript information, coding regions, and biological function associated with cholesterol metabolism. The genomic organization and transcript variants of PCSK9 were then analyzed within the NCBI genome browser in order to identify a suitable region for CRISPR-Cas9 targeting. A conserved early coding exon shared across major transcript variants was selected because disruption of this region would increase the probability of producing a functional knockout across multiple isoforms.</p>
+<figure><img src="assets/crispr-1.jpg" alt="NCBI PCSK9 gene record" loading="lazy"></figure>
+<p>Figure 1. Identification and annotation of the human PCSK9 gene in the NCBI Gene database. This figure shows the NCBI Gene database entry for the human PCSK9 gene, including gene annotations, official nomenclature, transcript information, and a functional summary describing its role in cholesterol and fatty acid metabolism.</p>
+<figure><img src="assets/crispr-2.jpg" alt="Genomic organization and transcript variants" loading="lazy"></figure>
+<p>Figure 2. Visualization of PCSK9 genomic organization and transcript variants in the NCBI genome browser. This figure displays the genomic structure of the human PCSK9 gene within the NCBI genome browser, including exon organization, transcript variants, coding regions, and annotated protein products used to identify a shared early coding exon for CRISPR-Cas9 targeting.</p>
+<figure><img src="assets/crispr-3.jpg" alt="Early coding exon view" loading="lazy"></figure>
+<p>Figure 3. Identification of the shared early coding exon in transcript variant NM_174936.4 of the human PCSK9 gene. This figure shows a zoomed-in view of the PCSK9 transcript variant NM_174936.4 within the NCBI genome browser, highlighting the conserved early coding exon selected for CRISPR-Cas9 targeting to disrupt protein expression across major transcript isoforms.</p>
+<h3>2. Selection of the CRISPR-Cas9 Target Site</h3>
+<p>The nucleotide sequence of the selected exon was examined manually to identify a valid SpCas9 target region adjacent to a PAM sequence (NGG). A 20 bp sgRNA target sequence was selected within the early coding exon of transcript variant NM_174936.4. The selected sgRNA sequence was: Full Exon: ATGGGCACCGTCAGCTCCAGGCGGTCCTGGTGGCCGCTGCCACTGCTGCTGCTGCTGCT GCTGCTCCTGGGTCCCGCGGGCGCCCGTGCGCAGGAGGACGAGGACGGCGACTACGAG GAGCTGGTGCTAGCCTTGCGTTCCGAGGAGGACGGCCTGGCCGAAGCACCCGAGCACGG AACCACAGCCACCTTCCACCGCTGCGCCAAG sgRNA: TGGGCACCGTCAGCTCCAGG PAM: CGG 150 bp before and after target sgRNA: AGGATTCCGCGCGCCCCTTCACGCGCCCTGCTCCTGAACTTCAGCTCCTGCACAGTCCTC CCCACCGCAAGGCTCAAGGCGCCGCCGGCGTGGACCGCGCACGGCCTCTAGGTCTCCTC GCCAGGACAGCAACCTCTCCCCTGGCCCTCATGGGCACCGTCAGCTCCAGGCGGTCCTG GTGGCCGCTGCCACTGCTGCTGCTGCTGCTGCTGCTCCTGGGTCCCGCGGGCGCCCGTG CGCAGGAGGACGAGGACGGCGACTACGAGGAGCTGGTGCTAGCCTTGCGTTCCGAGGAG GACGGCCTGGCCGAAGCACCCGAG 3. PCR Primer Design Using NCBI Primer-BLAST</p>
+<p>The sequence surrounding the CRISPR target site was entered into NCBI Primer-BLAST to design PCR primers flanking the sgRNA target region. Primer design parameters were adjusted to generate an amplicon between 150 bp and 400 bp to allow visualization of potential indel mutations following CRISPR editing. Candidate primer pairs were evaluated based on specificity, GC content, melting temperature, and product size. A primer pair producing a 200 bp amplicon was selected for downstream analysis. Selected primers: Forward primer: CACGGCCTCTAGGTCTCCTC Reverse primer: GTCCTCCTCGGAACGCAAG Expected PCR product size: 200 bp</p>
+<figure><img src="assets/crispr-4.jpg" alt="Primer-BLAST setup" loading="lazy"></figure>
+<p>Figure 4. Primer design setup using NCBI Primer-BLAST for amplification of the PCSK9 CRISPR target region. This figure shows the NCBI Primer-BLAST input parameters used to design PCR primers flanking the selected CRISPR-Cas9 target site in PCSK9, including the template sequence, product size range, and primer design settings used for downstream validation of genome editing.</p>
+<figure><img src="assets/crispr-5.jpg" alt="Primer-BLAST output" loading="lazy"></figure>
+<p>Figure 5. Primer-BLAST output showing candidate PCR primer pairs for the PCSK9 target region. This figure displays the Primer-BLAST results generated for amplification of the PCSK9 CRISPR target region, including graphical primer placement, primer sequences, melting temperatures, GC content, and the selected 200 bp PCR product used for downstream validation of CRISPR-Cas9 editing.</p>
+<h3>4. SnapGene Visualization of the CRISPR Target Region</h3>
+<p>The selected PCSK9 target sequence was imported into SnapGene for visualization and annotation. The sgRNA target sequence and PAM motif were manually annotated within the sequence map to identify the predicted Cas9 cleavage location. PCR primers generated from Primer-BLAST were then added into SnapGene and mapped onto the target region. The primers flanked the CRISPR target site and produced a predicted 200 bp PCR product containing both the sgRNA target sequence and PAM region.</p>
+<figure><img src="assets/crispr-6.jpg" alt="SnapGene target map" loading="lazy"></figure>
+<p>Figure 6. SnapGene map showing sgRNA and PAM annotation within the PCSK9 target region. This figure displays the annotated CRISPR-Cas9 target site in SnapGene, including the 20 bp PCSK9 sgRNA target sequence and adjacent PAM motif required for SpCas9 recognition and cleavage within the 320 bp target region.</p>
+<figure><img src="assets/crispr-7.jpg" alt="SnapGene primer map" loading="lazy"></figure>
+<p>Figure 7. SnapGene map displaying PCR primer placement flanking the PCSK9 CRISPR target site. This figure shows the forward and reverse PCR primers designed to amplify the PCSK9 CRISPR target region in SnapGene. The primers flank the sgRNA target and PAM sequence, enabling amplification of the edited region for downstream validation of CRISPR-Cas9 induced mutations.</p>
+<h3>5. Simulation of CRISPR-Cas9 Editing</h3>
+<p>A simulated CRISPR-Cas9 editing event was performed within SnapGene to model non-homologous end joining (NHEJ) repair following Cas9 cleavage. A small deletion mutation was introduced near the PAM sequence at the predicted cleavage site in order to simulate a possible indel mutation generated during cellular DNA repair. The edited sequence was then analyzed to visualize how CRISPR-mediated mutations could alter the PCSK9 coding region and potentially disrupt protein expression.</p>
+<figure><img src="assets/crispr-8.jpg" alt="Simulated PCR product map" loading="lazy"></figure>
+<p>Figure 8. SnapGene PCR product map of the amplified PCSK9 CRISPR target region. This figure shows the simulated 200 bp PCR amplicon generated from the designed forward and reverse primers in SnapGene. The amplified product contains the PCSK9 sgRNA target site and PAM sequence, allowing downstream analysis of CRISPR-Cas9 editing efficiency and mutation detection.</p>
+<figure><img src="assets/crispr-9.jpg" alt="Simulated deletion map" loading="lazy"></figure>
+<p>Figure 9. SnapGene simulation of CRISPR-Cas9 induced NHEJ-mediated deletion within the PCSK9 target region. This figure shows a simulated non-homologous end joining (NHEJ) editing event following CRISPR-Cas9 cleavage at the PCSK9 sgRNA target site. A small deletion was introduced near the PAM sequence to model indel formation commonly produced during DNA repair after Cas9-mediated double-strand breaks.</p>
+<h3>6. Proposed Experimental Delivery and Validation</h3>
+<p>For experimental application, the CRISPR-Cas9 system would be delivered into HepG2 human liver cells as a Cas9-sgRNA ribonucleoprotein (RNP) complex using electroporation. This approach avoids plasmid cloning and allows direct delivery of the CRISPR components into cells (Ding et al., 2014). Following genome editing, genomic DNA would be isolated from treated cells and the target region would be amplified using the designed PCR primers. PCR products would then be analyzed by sequencing to confirm the presence of indel mutations generated through NHEJ repair (Wang et al., 2016). Additional validation of PCSK9 disruption could be performed using qPCR or Western blot analysis to evaluate changes in PCSK9 expression.</p>
+<h3>Conclusion:</h3>
+<p>This project demonstrates a computational workflow for CRISPR-Cas9 targeting of the</p>
+<p>human PCSK9 gene in liver cells. An early coding exon shared among major transcript variants</p>
+<p>was identified using the NCBI Gene and genome browser databases, allowing selection of a</p>
+<p>conserved CRISPR target region likely to disrupt protein expression across multiple isoforms. A</p>
+<p>20 bp sgRNA adjacent to a valid SpCas9 PAM sequence was designed and analyzed</p>
+<p>computationally using SnapGene software. PCR primers flanking the CRISPR target site were</p>
+<p>then generated using NCBI Primer-BLAST to allow downstream amplification and validation of</p>
+<p>edited DNA regions.</p>
+<p>SnapGene simulations demonstrated how CRISPR-Cas9 cleavage followed by NHEJ</p>
+<p>repair could introduce indel mutations capable of disrupting the PCSK9 coding sequence. The</p>
+<p>simulated PCR products and edited target regions provide a model for how genome editing</p>
+<p>experiments could be validated experimentally through sequencing and expression analysis.</p>
+<p>CRISPR-based targeting of PCSK9 has been shown in previous studies to lead to genome</p>
+<p>editing in hepatocytes and the decrease in the expression of PCSK9 related to cholesterol</p>
+<p>homeostasis (Ding et al., 2014; Wang et al., 2016).</p>
+<p>In general, the study presented a theoretical basis for the investigation of PCSK9</p>
+<p>knockout based on CRISPR-Cas9 technology. Further experimental research might include the</p>
+<p>application of the described protocol on the culture of HepG2 liver cells.</p>
+<h3>References:</h3>
+<p>Wang, X., Raghavan, A., Chen, T., Qiao, L., Zhang, Y., Ding, Q., Musunuru, K., &amp; Cheng, D.</p>
+<p>(2016). CRISPR-Cas9 targeting of PCSK9 in human hepatocytes in vivo. Arteriosclerosis, Thrombosis, and Vascular Biology, 36(5), 783–786. https://doi.org/10.1161/ATVBAHA.116.307227</p>
+<p>Ding, Q., Strong, A., Patel, K. M., Ng, S. L., Gosis, B. S., Regan, S. N., Cowan, C. A., Rader, D.</p>
+<p>J., &amp; Musunuru, K. (2014). Permanent alteration of PCSK9 with in vivo CRISPR-Cas9 genome editing. Circulation Research, 115(5), 488–492. https://doi.org/10.1161/CIRCRESAHA.115.304351</p></main><footer><p><strong>Brandon Quander | Professional E-Portfolio</strong></p><p>Pennsylvania State University | Biology</p><p><a style="color:white" href="mailto:bkq330@hotmail.com">bkq330@hotmail.com</a> · <a style="color:white" href="https://www.linkedin.com/in/brandon-quander">LinkedIn</a></p><p>© 2026 Brandon Quander</p></footer></body></html>
