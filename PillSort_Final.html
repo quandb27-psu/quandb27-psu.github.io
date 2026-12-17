@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>PillSort • Practice week</title>
+<style>
+*{box-sizing:border-box}body{background:#e6f1ef;color:#123642;font:16px/1.45 system-ui;margin:0}main{max-width:460px;margin:auto;background:#f9fbf8;padding:22px;min-height:100vh}header,section,label{display:flex;align-items:center;justify-content:space-between;gap:5px}strong{font-size:23px;letter-spacing:-1px}small,footer{font-size:13px;color:#48646a}b{font-size:12px;letter-spacing:1.4px;text-transform:uppercase}h1{font-size:28px;letter-spacing:-1px;margin:22px 0 12px}article{background:#103e46;color:white;padding:20px;border-radius:21px;margin:18px 0}h2{margin:8px 0;font-size:25px}p{margin:6px 0 16px}button,input{cursor:pointer;border:none;border-radius:12px;background:#deefec;padding:12px;color:#143e44;font:bold 15px system-ui}button:hover{box-shadow:0 0 0 2px #3fa58e}section button{flex:1;padding:9px 0;font-size:13px;background:#eaf0ef}span{display:block;font-size:19px}section .on{background:#106e62;color:white}article button{width:100%;background:#acf3ce}aside{padding:12px;border-radius:12px;background:#ffebbc;margin-bottom:12px;color:#503618}aside:empty{display:none}label{margin:14px 0}footer{margin-top:18px;border-top:1px solid #ccdeda;padding-top:12px}em{display:inline-block;background:linear-gradient(90deg,#0a7967 50%,#9ce6bc 50%);width:30px;height:15px;border-radius:10px;transform:rotate(-40deg);margin-right:7px}
+</style>
+<main><header><strong><em></em>PillSort</strong><b>Practice week</b></header>
+<h1 id=day></h1><section id=week></section><small>✓ Logged　– Missed log　· Upcoming　! Due</small>
+<article><b id=slot></b><div aria-live=polite id=statusbox></div><label id=when>Time taken<input type=time id=taken required></label><button id=record></button></article>
+<aside id=notice role=status></aside>
+<header><b id=clock></b></header>
+<label>Daily reminder<input type=time value="08:00" id=alarm required></label>
+<header><button id=jump>Jump to reminder</button><button id=reset>Reset week</button></header>
+<footer>Classroom simulation only. One fictional dose per day. Choosing a later time advances the practice clock when you log. Select a day to review it. A missing log doesn’t tell you whether a dose was taken. Reset clears this practice week.</footer></main>
+<script>
+const $=id=>document.getElementById(id),days='Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' '),key='pillsortPracticeV1';
+let s,view,msg='',chosen=null,chosenDay=-1;
+function fresh(){return {now:3360,time:'08:00',logs:[485,null,null,null,null,null,null]}}
+try{s=JSON.parse(localStorage.getItem(key))}catch{}s=s||fresh();
+const today=()=>Math.floor(s.now/1440),mins=()=>{let [h,m]=s.time.split(':');return +h*60 + +m},fmt=t=>(Math.floor(t/60)%12||12)+':'+String(t%60).padStart(2,'0')+(t%1440<720?' AM':' PM');
+view=today();
+function render(){
+let d=today(),log=s.logs[view],past=view<d,due=view===d&&s.now%1440>=mins(),done=log!=null;
+$('day').textContent=days[view]+(view===d?' · Today':'');
+$('week').innerHTML=days.map((a,i)=>'<button aria-label="'+a+'" aria-pressed="'+(view===i)+'" class="'+(view===i?'on':'')+'" onclick="selectDay('+i+')">'+a.slice(0,2)+'<span>'+(s.logs[i]!=null?'✓':i<d?'–':i===d&&due?'!':'·')+'</span></button>').join('');
+$('slot').textContent='Sample A  /  '+(view===d?'Daily reminder '+fmt(mins()):days[view]);
+$('statusbox').innerHTML='<h2>'+(done?'Taken at '+fmt(log):past?'No entry recorded':due?'Reminder due':'Upcoming')+'</h2><p>'+(done?'1 entry for '+days[view]+'.':past?'This day ended without a log.':due?'No entry yet for today.':'No entry for this day yet.')+'</p>';
+if(chosenDay!==d){chosen=null;chosenDay=d}
+$('when').style.display=view===d&&!done?'flex':'none';
+$('taken').value=chosen??new Date((s.now%1440)*60000).toISOString().slice(11,16);
+$('record').textContent=view!==d?'Back to today':done?'Log same dose again':'Log as taken';
+$('notice').textContent=msg;$('clock').textContent=days[d].slice(0,3)+' · '+fmt(s.now);$('alarm').value=s.time;
+try{localStorage.setItem(key,JSON.stringify(s))}catch{$('notice').textContent+=' Storage unavailable. Keep this tab open.'}
+}
+$('taken').oninput=e=>{chosen=e.target.value};
+function selectDay(i){view=i;msg='';render()}
+function move(t){if(t>=10080){msg='End of practice week. Reset to start over.';render();return}
+s.now=t;selectDay(today())}
+function jump(){let t=today()*1440+mins();if(s.logs[today()]!=null)return move(t+1440);if(t<=s.now&&!s.logs[today()]&&s.logs[today()]!==0){selectDay(today());return}move(t>s.now?t:t+1440)}
+$('record').onclick=()=>{if(view!==today())return selectDay(today());if(s.logs[view]!=null)msg='Already recorded as taken at '+fmt(s.logs[view])+'. No second entry was saved.';else{if(!$('taken').reportValidity())return;
+let t=$('taken').valueAsNumber/60000;
+s.logs[view]=t;
+if(t>s.now%1440)s.now=view*1440+t;
+msg='Entry saved for '+fmt(t)+'.'}render()};
+$('alarm').onchange=e=>{if(e.target.value)s.time=e.target.value;selectDay(today())};
+$('jump').onclick=jump;$('reset').onclick=()=>{chosen=null;s=fresh();selectDay(today())};render()
+</script></html>
